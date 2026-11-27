@@ -1,9 +1,10 @@
+
 <?php
 
-    //get data base connection 
-   require(__DIR__ . '/config/database.php');
-   
-    //Get data from html form
+    // Get database connection
+    require(__DIR__ . '/config/database.php');
+
+    // Get data from html form
     $f_name = $_POST['fname'];
     $l_name = $_POST['lname'];
     $m_phone = $_POST['mphone'];
@@ -11,7 +12,7 @@
     $p_assword = $_POST['pswd'];
     $p_assword = md5($p_assword);
 
-    //Sql de validacion si el usuario existe
+    // SQL validation if user exists
     $sql_validation = "
         SELECT
             u.email,
@@ -24,6 +25,10 @@
     ";
 
     $supa_res = pg_query($supa_conn, $sql_validation);
+
+    if (!$supa_res) {
+        die("Error validating user: " . pg_last_error($supa_conn));
+    }
 
     if (pg_num_rows($supa_res) > 0) {
 
@@ -39,7 +44,7 @@
 
     } else {
 
-        //Preparar query
+        // Prepare query
         $sql = "
             INSERT INTO users (
                 firstname, lastname, mobile_phone, email, password
